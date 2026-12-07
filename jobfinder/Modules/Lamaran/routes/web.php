@@ -1,0 +1,12 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Modules\Lamaran\Http\Controllers\LamaranController;
+
+Route::middleware('auth')->group(function () {
+    Route::get('/lamaran', [LamaranController::class, 'index'])->name('lamaran.index');
+    Route::get('/lamaran/data', [LamaranController::class, 'listJson'])->name('lamaran.data');
+    Route::post('/lamaran', [LamaranController::class, 'store'])->name('lamaran.store');
+    Route::put('/lamaran/{lamaran}', [LamaranController::class, 'update'])->name('lamaran.update');
+    Route::delete('/lamaran/{lamaran}', [LamaranController::class, 'destroy'])->name('lamaran.destroy');
+});
